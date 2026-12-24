@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="lensGrad" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+  </defs>
+  <!-- Background Container -->
+  <rect width="48" height="48" rx="10" fill="#0F172A" />
+  
+  <!-- Outer Aperture Ring -->
+  <circle cx="24" cy="24" r="14" stroke="url(#lensGrad)" stroke-width="2.5" stroke-dasharray="64 24" stroke-linecap="round" />
+  
+  <!-- Inner Focus Point -->
+  <circle cx="24" cy="24" r="5" fill="#FFFFFF" />
+  <circle cx="24" cy="24" r="2.5" fill="#4F46E5" />
+  
+  <!-- Subtle Crosshair Marks -->
+  <line x1="24" y1="6" x2="24" y2="9" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" />
+  <line x1="24" y1="39" x2="24" y2="42" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" />
+  <line x1="6" y1="24" x2="9" y2="24" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" />
+  <line x1="39" y1="24" x2="42" y2="24" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" />
+</svg>

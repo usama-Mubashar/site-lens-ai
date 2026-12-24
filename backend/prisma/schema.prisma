@@ -1,0 +1,74 @@
+// SiteLens AI - Prisma Database Schema
+// Database: PostgreSQL
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum AuditStatus {
+  QUEUED
+  SCANNING
+  COMPLETED
+  FAILED
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  name          String?
+  passwordHash  String?   // Nullable for OAuth accounts
+  avatarUrl     String?
+  role          Role      @default(USER)
+  googleId      String?   @unique
+  emailVerified Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  audits        Audit[]
+  sessions      Session[]
+
+  @@map("users")
+}
+
+model Session {
+  id           String   @id @default(uuid())
+  userId       String
+  token        String   @unique
+  userAgent    String?
+  ipAddress    String?
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model Audit {
+  id                 String      @id @default(uuid())
+  userId             String
+  targetUrl          String
+  status             AuditStatus @default(QUEUED)
+  performanceScore   Int?
+  seoScore           Int?
+  accessibilityScore Int?
+  uiUxScore          Int?
+  reportJson         Json?
+  createdAt          DateTime    @default(now())
+  completedAt        DateTime?
+
+  user               User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("audits")
+}
